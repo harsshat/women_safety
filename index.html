@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women Safety Web App</title>
+<style>
+  body { font-family: Arial; margin: 0; padding: 0; }
+  header { background-color: #ff4d4d; color: white; padding: 20px; text-align: center; }
+  .content { padding: 20px; }
+  .big-alert-btn {
+    position: fixed; bottom: 20px; right: 20px;
+    width: 150px; height: 150px;
+    background-color: red; color: white;
+    font-size: 1.5rem; font-weight: bold;
+    border: none; border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3); cursor: pointer;
+    z-index: 9999;
+  }
+  .big-alert-btn:active { background-color: darkred; transform: scale(0.95); transition: transform 0.1s; }
+  @media (max-width: 600px) {
+    .big-alert-btn { width: 80%; height: 80%; bottom: 10%; right: 10%; font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+<header><h1>Women Safety Web App</h1></header>
+<div class="content"><p>Click the button to send an alert!</p></div>
+<button id="sendAlertButton" class="big-alert-btn">SEND ALERT</button>
+
+<script>
+document.getElementById("sendAlertButton").addEventListener("click", async () => {
+  try {
+    const response = await fetch('https://api.harsshath.in.net/sendAlert', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId: "WEB_USER" })
+    });
+    const data = await response.json();
+    if(data.success) alert("Alert sent!");
+    else alert("Failed to send alert!");
+  } catch(e) { alert("Error sending alert!"); console.error(e); }
+});
+</script>
+</body>
+</html>
+
